@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đặt phòng học trực tuyến – Prototype TH04</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--pri:#2563EB;--bg:#F1F5F9;--card:#fff;--tx:#1E293B;--mut:#475569;--bd:#CBD5E1;--hd:#17365D;--ok:#15803D;--okb:#DCFCE7;--wa:#D97706;--wab:#FEF3C7;--wat:#92400E;--er:#DC2626;--erb:#FEE2E2;--ert:#991B1B;--gb:#E2E8F0;--gt:#334155;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#3B82F6;--bg:#0F172A;--card:#1E293B;--tx:#E2E8F0;--mut:#94A3B8;--bd:#475569;--hd:#0B1B33;--ok:#4ADE80;--okb:#14532D;--wa:#FBBF24;--wab:#78350F;--wat:#FDE68A;--er:#F87171;--erb:#7F1D1D;--ert:#FECACA;--gb:#334155;--gt:#E2E8F0;color-scheme:dark}}
+:root[data-theme="dark"]{--pri:#3B82F6;--bg:#0F172A;--card:#1E293B;--tx:#E2E8F0;--mut:#94A3B8;--bd:#475569;--hd:#0B1B33;--ok:#4ADE80;--okb:#14532D;--wa:#FBBF24;--wab:#78350F;--wat:#FDE68A;--er:#F87171;--erb:#7F1D1D;--ert:#FECACA;--gb:#334155;--gt:#E2E8F0;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;font:14px/1.5 Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+#app{min-height:100%;display:flex;flex-direction:column}
+.hd{height:64px;background:var(--hd);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:700;font-size:18px;letter-spacing:.5px}
+.hd small{font-weight:500;font-size:14px;letter-spacing:0}
+.wrap{display:flex;flex:1}
+.sb{width:240px;flex:none;background:var(--card);border-right:1px solid var(--bd);padding:24px 16px}
+.sb b{display:block;font-size:12px;color:var(--mut);margin:0 12px 8px}
+.sb button{display:block;width:100%;text-align:left;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--tx);font:inherit;cursor:pointer;margin-bottom:4px}
+.sb button:hover,.sb button.on{background:var(--gb)}.sb button.on{font-weight:600}
+main{flex:1;min-width:0;padding:24px 24px 32px}
+h1{font-size:28px;font-weight:700;margin:0 0 16px;line-height:1.25}
+h2{font-size:20px;font-weight:600;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;margin-bottom:12px}
+.row>label{font-weight:600;padding-top:8px}
+.inp{width:100%;height:40px;padding:0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
+textarea.inp{height:80px;padding:8px 12px;resize:vertical}
+.inp:focus-visible,.btn:focus-visible,.sb button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.inp.er{border:2px solid var(--er)}
+.inp[readonly]{background:var(--bg);color:var(--mut)}
+.em{color:var(--er);font-size:13px;margin-top:4px;font-weight:500}
+.two{display:flex;gap:8px;align-items:center}
+.btn{height:40px;padding:0 16px;border:1px solid var(--pri);border-radius:8px;background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--pri)}
+.btn.dg{background:var(--er);border-color:var(--er);color:#fff}
+.btn:disabled{background:var(--gb);border-color:var(--bd);color:var(--mut);cursor:not-allowed}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.bd{display:inline-flex;gap:4px;align-items:center;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.bd i{font-style:normal}
+.bd.wa{background:var(--wab);color:var(--wat)}.bd.ok{background:var(--okb);color:var(--ok)}.bd.er{background:var(--erb);color:var(--ert)}.bd.gr{background:var(--gb);color:var(--gt)}
+.note{padding:12px 16px;border-radius:8px;margin-bottom:16px;border-left:4px solid;font-weight:500;background:var(--card)}
+.note.ok{background:var(--okb);border-color:var(--ok)}.note.er{background:var(--erb);border-color:var(--er)}.note.wa{background:var(--wab);border-color:var(--wa)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{background:var(--gb);font-size:13px}
+.mb{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.md{background:var(--card);border:1px solid var(--bd);border-radius:12px;width:560px;max-width:100%;max-height:100%;overflow:auto;padding:24px}
+.md h2{margin:0 0 16px}
+dl.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0 0 16px}
+dt{font-weight:600}dd{margin:0}
+.lg{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.login{width:480px;max-width:100%;margin:0}
+.muted{color:var(--mut);font-size:13px}
+.flt{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.flt .inp{width:220px}
+@media(max-width:800px){.wrap{flex-direction:column}.sb{width:auto;border-right:0;border-bottom:1px solid var(--bd);padding:12px}.row{grid-template-columns:1fr}.row>label{padding-top:0}dl.kv{grid-template-columns:1fr}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const TODAY='2026-12-05',D='2026-12-07',NOW='05/12/2026 09:30';
+const m=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const hm=x=>String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+const fd=d=>d.split('-').reverse().join('/')+(d==D?' (ngày D)':'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const USERS={SV01:['Nguyễn Văn An','sv01@example.edu.vn','Sinh viên'],GV01:['Trần Thị Bình','gv01@example.edu.vn','Giảng viên'],SV02:['Lê Minh Châu','sv02@example.edu.vn','Sinh viên'],NV01:['Nhân viên quản lý','nv01@example.edu.vn','']};
+const ROOMS=[{id:'A101',name:'Phòng A101',cap:40,eq:'Máy chiếu, bảng trắng'},{id:'A102',name:'Phòng A102',cap:20,eq:'Bảng trắng'},{id:'B201',name:'Phòng B201',cap:35,eq:'Máy chiếu, micro'}];
+const room=id=>ROOMS.find(r=>r.id==id);
+const ST={CHO_DUYET:['Chờ duyệt','wa','●'],DA_DUYET:['Đã duyệt','ok','✓'],TU_CHOI:['Từ chối','er','✕'],DA_HUY:['Đã hủy','gr','–']};
+const badge=k=>`<span class="bd ${ST[k][1]}"><i aria-hidden="true">${ST[k][2]}</i>${ST[k][0]}</span>`;
+const T=(id,u,r,s,e,n,p,st)=>({id,u,r,d:D,s:m(s),e:m(e),n,p,st});
+let S;
+function dateErr(d){return !d?'Vui lòng chọn ngày sử dụng':d<=TODAY?'Ngày sử dụng phải ở tương lai':''}
+function timeErr(s,e){if(!s||!e)return'Vui lòng chọn giờ bắt đầu và giờ kết thúc';const a=m(s),b=m(e);
+ if(b<=a)return'Giờ kết thúc phải sau giờ bắt đầu';if(a<420||b>1260)return'Giờ sử dụng phải nằm trong khoảng 07:00–21:00';if(b-a>240)return'Thời lượng tối đa 4 giờ';return''}
+const conflict=(r,d,a,b)=>S.sched.find(k=>k.r==r&&k.d==d&&a<k.e&&k.s<b);
+const cMsg=c=>c.t=='BAO_TRI'?`Phòng bị chặn bảo trì ${hm(c.s)}–${hm(c.e)}.`:`Phòng đã có phiếu Đã duyệt trùng giờ (${hm(c.s)}–${hm(c.e)}).`;
+const defSe=()=>({date:D,s:'11:00',e:'12:00',n:'30',res:null,errs:{}});
+function init(h){
+ S={user:null,scr:'login',ov:null,msg:null,lg:{u:'',p:'',show:false,err:''},se:defSe(),fm:null,fl:{q:'',st:''},tk:[],
+  sched:[{r:'A101',d:D,s:540,e:660,t:'DA_DUYET'},{r:'A101',d:D,s:840,e:960,t:'BAO_TRI'}]};
+ if(h.startsWith('sv')){loginAs('SV01');
+  if(h=='sv-form')openForm('A101','Học nhóm');if(h=='sv-form2')openForm('A102','Học nhóm');
+  if(h=='sv-mine'){seedSV(true);S.scr='mine'}}
+ if(h=='nv')loginAs('NV01');
+}
+function seedSV(pd04){S.tk=[T('PD05','SV01','A102','08:00','10:00',10,'Ôn tập','DA_DUYET'),T('PD06','SV01','A101','13:00','14:00',12,'Họp nhóm','TU_CHOI'),T('PD07','SV01','A102','15:00','16:00',8,'Seminar','DA_HUY')];
+ S.tk[1].reason='Phòng dành cho hoạt động khác';S.tk[1].by='NV01';S.tk[1].at=NOW;S.tk[2].huy={at:NOW,reason:'Đổi kế hoạch'};
+ S.sched.push({r:'A102',d:D,s:480,e:600,t:'DA_DUYET'});
+ if(pd04)S.tk.unshift(T('PD04','SV01','A101','11:00','12:00',30,'Học nhóm','CHO_DUYET'))}
+function loginAs(u){S.user=u;if(u=='NV01'){S.tk=[T('PD04','SV01','A101','11:00','12:00',30,'Học nhóm','CHO_DUYET'),T('PD02','GV01','A102','13:00','15:00',15,'Seminar','CHO_DUYET'),T('PD08','SV02','A101','10:00','12:00',20,'Thảo luận nhóm','CHO_DUYET')];S.scr='rv'}else{seedSV(false);S.scr='se'}}
+function openForm(r,p){S.fm={r,date:S.se.date,s:S.se.s,e:S.se.e,n:S.se.n,p:p||'',errs:{},fail:''};S.scr='fm'}
+function fv(f){const er={},r=room(f.r);
+ let x=dateErr(f.date);if(x)er.date=x;x=timeErr(f.s,f.e);if(x)er.t=x;
+ if(!/^[1-9]\d*$/.test(f.n))er.n='Số người phải là số nguyên dương';else if(+f.n>r.cap)er.n=`Số người không được vượt quá sức chứa ${r.cap} người`;
+ if(!f.p.trim())er.p='Vui lòng nhập mục đích sử dụng';else if(f.p.length>255)er.p='Mục đích tối đa 255 ký tự';return er}
+const find=id=>S.tk.find(t=>t.id==id);
+function act(a,v){const q=S.se;
+ switch(a){
+ case 'nav':S.scr=v;S.msg=null;S.ov=null;break;
+ case 'out':init('');break;
+ case 'tgl':S.lg.show=!S.lg.show;break;
+ case 'login':{const u=S.lg.u.trim().toLowerCase();
+  if(!u||!S.lg.p){S.lg.err='Vui lòng nhập tên đăng nhập và mật khẩu';break}
+  if((u=='sv01'||u=='nv01')&&S.lg.p=='123456')loginAs(u.toUpperCase());else S.lg.err='Tài khoản hoặc mật khẩu không chính xác';break}
+ case 'search':{const er={};let x=dateErr(q.date);if(x)er.date=x;x=timeErr(q.s,q.e);if(x)er.t=x;
+  if(!/^[1-9]\d*$/.test(q.n))er.n='Số người phải là số nguyên dương';q.errs=er;q.res=null;
+  if(!Object.keys(er).length)q.res=ROOMS.filter(r=>r.cap>=+q.n&&!conflict(r.id,q.date,m(q.s),m(q.e)));break}
+ case 'reset':S.se=defSe();break;
+ case 'room':S.ov={t:'room',id:v};break;
+ case 'book':openForm(v);S.ov=null;S.msg=null;break;
+ case 'back':S.scr='se';S.msg=null;break;
+ case 'submit':{const er=fv(S.fm);S.fm.errs=er;S.fm.fail='';if(!Object.keys(er).length)S.ov={t:'confirm'};break}
+ case 'close':S.ov=null;break;
+ case 'send':{const f=S.fm,c=conflict(f.r,f.date,m(f.s),m(f.e));S.ov=null;
+  if(c){f.fail=cMsg(c)+' Không tạo phiếu. Hãy chọn lại phòng hoặc khung giờ khác.';break}
+  let n=4,id;while(find(id='PD'+String(n).padStart(2,'0')))n++;
+  S.tk.unshift({id,u:S.user,r:f.r,d:f.date,s:m(f.s),e:m(f.e),n:+f.n,p:f.p.trim(),st:'CHO_DUYET'});
+  S.scr='mine';S.msg={k:'ok',h:`Gửi yêu cầu thành công. Mã phiếu ${id}. Trạng thái Chờ duyệt. Phòng chưa được giữ chỗ.`};break}
+ case 'tk':S.ov={t:'tk',id:v};break;
+ case 'cancel':S.ov={t:'cancel',id:v,reason:''};break;
+ case 'docancel':{const t=find(S.ov.id);
+  if(t.st=='DA_DUYET'){const i=S.sched.findIndex(k=>k.t=='DA_DUYET'&&k.r==t.r&&k.d==t.d&&k.s==t.s&&k.e==t.e);if(i>=0)S.sched.splice(i,1)}
+  t.st='DA_HUY';t.huy={at:NOW,reason:S.ov.reason.trim()};S.msg={k:'ok',h:`Đã hủy phiếu ${t.id}. Khung giờ đã được giải phóng.`};S.ov=null;break}
+ case 'rv':S.ov={t:'rv',id:v};break;
+ case 'ap':S.ov={t:'ap',id:S.ov.id};break;
+ case 'doap':{const t=find(S.ov.id),c=conflict(t.r,t.d,t.s,t.e);
+  if(c){S.ov={t:'rv',id:t.id,err:'Xung đột lịch: '+cMsg(c)+' Phiếu vẫn ở trạng thái Chờ duyệt, chưa ghi quyết định.'};break}
+  t.st='DA_DUYET';t.by='NV01';t.at=NOW;S.sched.push({r:t.r,d:t.d,s:t.s,e:t.e,t:'DA_DUYET'});
+  S.msg={k:'ok',h:`Đã duyệt phiếu ${t.id}. Người xử lý: NV01, thời điểm ${NOW}. Đã gửi thông báo nội bộ cho ${t.u}.`};S.ov=null;break}
+ case 'rej':S.ov={t:'rej',id:S.ov.id,reason:'',err:''};break;
+ case 'dorej':{const o=S.ov;if(!o.reason.trim()){o.err='Vui lòng nhập lý do từ chối';break}
+  const t=find(o.id);t.st='TU_CHOI';t.by='NV01';t.at=NOW;t.reason=o.reason.trim();
+  S.msg={k:'ok',h:`Đã từ chối phiếu ${t.id}. Người xử lý: NV01, thời điểm ${NOW}. Đã gửi thông báo nội bộ cho ${t.u}.`};S.ov=null;break}
+ }}
+const fld=(l,i,e)=>`<div class="row"><label>${l}</label><div>${i}${e?`<div class="em" role="alert">⚠ ${e}</div>`:''}</div></div>`;
+const inp=(p,v,o={})=>`<input class="inp${o.er?' er':''}" data-f="${p}" value="${esc(v)}" ${o.t?`type="${o.t}"`:''} ${o.ro?'readonly':''} ${o.ex||''}>`;
+const kv=a=>`<dl class="kv">${a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const when=t=>`${fd(t.d)}, ${hm(t.s)}–${hm(t.e)}`;
+function tkInfo(t,full){const r=room(t.r),u=USERS[t.u];
+ const a=[['Mã phiếu',t.id],['Người đặt',`${t.u} – ${u[0]}`],['Phòng / sức chứa',`${t.r} / ${r.cap} người`],['Ngày, giờ / số người',`${when(t)} / ${t.n}`],['Mục đích',esc(t.p)],['Trạng thái',badge(t.st)]];
+ if(t.huy)a.push(['Lý do hủy',esc(t.huy.reason||'(không nhập)')],['Thời điểm hủy',t.huy.at]);
+ if(t.reason)a.push(['Lý do từ chối',esc(t.reason)]);if(t.by)a.push(['Người xử lý',`${t.by} – ${t.at}`]);return kv(a)}
+function shell(t,body){const u=S.user,nv=u=='NV01';
+ const menu=nv?[['rv','Xét duyệt phiếu']]:[['se','Tìm phòng học'],['mine','Phiếu của tôi']];
+ return `<header class="hd"><span>ROOM BOOKING</span><small>${u} – ${USERS[u][0]}${USERS[u][2]&&!nv?' ('+USERS[u][2]+')':''}</small></header>
+ <div class="wrap"><nav class="sb" aria-label="Chức năng"><b>CHỨC NĂNG</b>${menu.map(([k,l])=>`<button data-a="nav" data-v="${k}" class="${S.scr==k||(k=='se'&&S.scr=='fm')?'on':''}">${l}</button>`).join('')}<button data-a="out">Đăng xuất</button></nav>
+ <main><h1>${t}</h1>${S.msg?`<div class="note ${S.msg.k}" role="status">${S.msg.h}</div>`:''}${body}</main></div>${S.ov?vOv():''}`}
+function vLg(){const l=S.lg;return `<div class="lg"><div class="card login"><h1 style="text-align:center;margin-bottom:4px">Đặt phòng học</h1><p class="muted" style="text-align:center;margin:0 0 24px">Hệ thống đặt phòng học trực tuyến</p>
+ ${l.err?`<div class="note er" role="alert">⚠ ${l.err}</div>`:''}
+ <div class="row" style="grid-template-columns:1fr;margin-bottom:12px"><label for="u" style="padding:0">Tên đăng nhập</label>${inp('lg.u',l.u,{ex:'id="u" autocomplete="username"'})}</div>
+ <div class="row" style="grid-template-columns:1fr"><label style="padding:0">Mật khẩu</label><div class="two"><input class="inp" data-f="lg.p" type="${l.show?'text':'password'}" value="${esc(l.p)}" autocomplete="current-password"><button class="btn sec" data-a="tgl" type="button">${l.show?'Ẩn':'Hiện'}</button></div></div>
+ <button class="btn" style="width:100%" data-a="login">Đăng nhập</button><p class="muted" style="margin-bottom:0">Dùng tài khoản mô phỏng: sv01 (người đặt) hoặc nv01 (nhân viên); mật khẩu 123456.</p></div></div>`}
+function vSe(){const q=S.se,e=q.errs;let res='';
+ if(q.res&&q.res.length)res=`<div class="tw"><table><thead><tr><th>Mã phòng</th><th>Tên phòng</th><th>Sức chứa</th><th>Tình trạng</th><th>Thao tác</th></tr></thead><tbody>${q.res.map(r=>`<tr><td>${r.id}</td><td>${r.name}</td><td>${r.cap} người</td><td><span class="bd ok"><i>✓</i>Còn trống</span></td><td><div class="acts" style="justify-content:flex-start"><button class="btn sec sm" data-a="room" data-v="${r.id}">Xem chi tiết</button><button class="btn sm" data-a="book" data-v="${r.id}">Đặt phòng</button></div></td></tr>`).join('')}</tbody></table></div>`;
+ else if(q.res)res=`<div class="note wa" role="status" id="empty">Không có phòng phù hợp với điều kiện đã nhập. Hãy giảm số người, đổi khung giờ hoặc đổi ngày rồi tìm lại.</div>`;
+ else res=`<p class="muted" style="margin:0">Nhập điều kiện rồi chọn Tìm kiếm. Phiếu Chờ duyệt chưa giữ chỗ nên không làm phòng hết chỗ.</p>`;
+ return shell('Tìm kiếm phòng học',`<div class="card">${fld('Ngày sử dụng',inp('se.date',q.date,{t:'date',er:e.date}),e.date)}
+ ${fld('Giờ bắt đầu – kết thúc',`<div class="two">${inp('se.s',q.s,{t:'time',er:e.t})}<span>–</span>${inp('se.e',q.e,{t:'time',er:e.t})}</div>`,e.t)}
+ ${fld('Số người tham gia',inp('se.n',q.n,{t:'number',er:e.n,ex:'min="1"'}),e.n)}
+ <div class="acts"><button class="btn sec" data-a="reset">Làm mới</button><button class="btn" data-a="search">Tìm kiếm</button></div></div>
+ <h2>Kết quả tìm kiếm</h2><div class="card">${res}</div>`)}
+function vFm(){const f=S.fm,e=f.errs,r=room(f.r),u=USERS[S.user];
+ return shell('Gửi yêu cầu đặt phòng',`${Object.keys(e).length?'<div class="note er" role="alert">⚠ Vui lòng sửa các trường được đánh dấu bên dưới. Dữ liệu đã nhập được giữ nguyên.</div>':''}
+ ${f.fail?`<div class="note er" role="alert">⚠ ${f.fail} <button class="btn sec sm" data-a="back" style="margin-left:8px">Chọn lại phòng/giờ</button></div>`:''}
+ <div class="card"><h2 style="margin-top:0">Thông tin người đặt</h2>${fld('Người đặt (chỉ đọc)',inp('x',`${S.user} – ${u[0]}`,{ro:1}))}${fld('Email (chỉ đọc)',inp('x',u[1],{ro:1}))}
+ <h2>Thông tin phòng</h2>${fld('Phòng / sức chứa (chỉ đọc)',inp('x',`${r.id} / ${r.cap} người`,{ro:1}))}
+ <h2>Thông tin sử dụng</h2>${fld('Ngày sử dụng *',inp('fm.date',f.date,{t:'date',er:e.date}),e.date)}
+ ${fld('Giờ bắt đầu – kết thúc *',`<div class="two">${inp('fm.s',f.s,{t:'time',er:e.t})}<span>–</span>${inp('fm.e',f.e,{t:'time',er:e.t})}</div>`,e.t)}
+ ${fld('Số người *',inp('fm.n',f.n,{t:'number',er:e.n,ex:'min="1"'}),e.n)}
+ ${fld('Mục đích sử dụng *',`<textarea class="inp${e.p?' er':''}" data-f="fm.p" maxlength="300">${esc(f.p)}</textarea><div class="muted">Tối đa 255 ký tự (${f.p.length}/255)</div>`,e.p)}
+ <p class="muted">Trạng thái phiếu do hệ thống đặt: Chờ duyệt. Phòng chỉ được giữ chỗ sau khi nhân viên duyệt.</p>
+ <div class="acts"><button class="btn sec" data-a="back">Quay lại</button><button class="btn" data-a="submit">Gửi yêu cầu</button></div></div>`)}
+function vMine(){const{q,st}=S.fl;const L=S.tk.filter(t=>t.u==S.user&&t.id.toLowerCase().includes(q.trim().toLowerCase())&&(!st||t.st==st));
+ return shell('Phiếu đặt phòng của tôi',`<div class="flt"><input class="inp" data-f="fl.q" data-r value="${esc(q)}" placeholder="Tìm theo mã phiếu" aria-label="Tìm theo mã phiếu"><select class="inp" data-f="fl.st" data-r aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>${Object.keys(ST).map(k=>`<option value="${k}" ${st==k?'selected':''}>${ST[k][0]}</option>`).join('')}</select><span style="flex:1"></span><button class="btn" data-a="nav" data-v="se">Đặt phòng mới</button></div>
+ <div class="card tw" style="padding:0">${L.length?`<table><thead><tr><th>Mã phiếu</th><th>Phòng</th><th>Ngày/giờ</th><th>Số người</th><th>Mục đích</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${L.map(t=>`<tr><td>${t.id}</td><td>${t.r}</td><td>${fd(t.d).replace(' (ngày D)','')} ${hm(t.s)}–${hm(t.e)}</td><td>${t.n}</td><td>${esc(t.p)}</td><td>${badge(t.st)}</td><td><div class="acts" style="justify-content:flex-start"><button class="btn sec sm" data-a="tk" data-v="${t.id}">Xem</button>${t.st=='CHO_DUYET'||t.st=='DA_DUYET'?`<button class="btn dg sm" data-a="cancel" data-v="${t.id}">Hủy</button>`:''}</div></td></tr>`).join('')}</tbody></table>`:'<p style="padding:24px;margin:0">Không có phiếu phù hợp.</p>'}</div>
+ <p class="muted">Nút Hủy chỉ xuất hiện với phiếu Chờ duyệt hoặc Đã duyệt chưa đến giờ bắt đầu.</p>`)}
+function vRv(){const q=S.fl.q.trim().toLowerCase(),P=S.tk.filter(t=>t.st=='CHO_DUYET'&&t.id.toLowerCase().includes(q)),H=S.tk.filter(t=>t.st!='CHO_DUYET');
+ return shell('Danh sách và xét duyệt phiếu',`<div class="flt"><input class="inp" data-f="fl.q" data-r value="${esc(S.fl.q)}" placeholder="Tìm theo mã phiếu" aria-label="Tìm theo mã phiếu"></div>
+ <div class="card tw" style="padding:0">${P.length?`<table><thead><tr><th>Mã phiếu</th><th>Người đặt</th><th>Phòng</th><th>Ngày/giờ</th><th>Số người</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${P.map(t=>`<tr><td>${t.id}</td><td>${t.u}</td><td>${t.r}</td><td>${hm(t.s)}–${hm(t.e)}</td><td>${t.n}</td><td>${badge(t.st)}</td><td><button class="btn sec sm" data-a="rv" data-v="${t.id}">Xem chi tiết</button></td></tr>`).join('')}</tbody></table>`:'<p style="padding:24px;margin:0" id="empty">Không có phiếu chờ duyệt.</p>'}</div>
+ ${H.length?`<h2>Đã xử lý trong phiên</h2><div class="card tw" style="padding:0"><table><thead><tr><th>Mã phiếu</th><th>Kết quả</th><th>Người xử lý</th><th>Thời điểm</th><th>Lý do</th></tr></thead><tbody>${H.map(t=>`<tr><td>${t.id}</td><td>${badge(t.st)}</td><td>${t.by}</td><td>${t.at}</td><td>${esc(t.reason||'–')}</td></tr>`).join('')}</tbody></table></div>`:''}`)}
+function vOv(){const o=S.ov,B=(t,b)=>`<div class="mb"><div class="md" role="dialog" aria-modal="true" tabindex="-1"><h2>${t}</h2>${b}</div></div>`;let t,r;
+ if(o.t=='room'){r=room(o.id);const q=S.se,c=conflict(r.id,q.date,m(q.s),m(q.e)),L=S.sched.filter(k=>k.r==r.id&&k.d==q.date);
+  return B('Chi tiết phòng '+r.id,kv([['Mã / tên phòng',`${r.id} / ${r.name}`],['Sức chứa',r.cap+' người'],['Thiết bị minh họa',r.eq],['Ngày, giờ đã chọn',`${fd(q.date)}, ${q.s}–${q.e}`],['Khả dụng',c?`<span class="bd er"><i>✕</i>${cMsg(c)}</span>`:'<span class="bd ok"><i>✓</i>Còn trống trong giờ đã chọn</span>'],['Lịch phòng ngày đó',L.length?L.map(k=>`${hm(k.s)}–${hm(k.e)} ${k.t=='BAO_TRI'?'bảo trì':'đã duyệt'}`).join('<br>'):'Chưa có lịch đã duyệt hoặc bảo trì']])+`<div class="acts"><button class="btn sec" data-a="close">Đóng</button><button class="btn" data-a="book" data-v="${r.id}">Đặt phòng</button></div>`)}
+ if(o.t=='confirm'){const f=S.fm;return B('Xác nhận gửi yêu cầu',kv([['Phòng / ngày',`${f.r} / ${fd(f.date)}`],['Thời gian',`${f.s}–${f.e}`],['Số người',f.n],['Mục đích',esc(f.p)]])+`<div class="note wa">Phiếu Chờ duyệt, phòng chưa được giữ chỗ. Hệ thống sẽ kiểm tra lại khi gửi.</div><div class="acts"><button class="btn sec" data-a="close">Quay lại</button><button class="btn" data-a="send">Xác nhận gửi</button></div>`)}
+ t=find(o.id);
+ if(o.t=='tk')return B('Chi tiết phiếu '+t.id,tkInfo(t)+`<div class="acts"><button class="btn sec" data-a="close">Đóng</button></div>`);
+ if(o.t=='cancel')return B('Hủy phiếu '+t.id,tkInfo(t)+`<div class="row" style="grid-template-columns:1fr"><label>Lý do hủy (không bắt buộc, hệ thống vẫn lưu lại)</label><textarea class="inp" data-f="ov.reason" aria-label="Lý do hủy">${esc(o.reason)}</textarea></div><div class="acts"><button class="btn sec" data-a="close">Quay lại</button><button class="btn dg" data-a="docancel">Xác nhận hủy</button></div>`);
+ if(o.t=='rv')return B('Chi tiết phiếu '+t.id,(o.err?`<div class="note er" role="alert">⚠ ${o.err}</div>`:'')+tkInfo(t)+`<div class="acts"><button class="btn sec" data-a="close">Quay lại</button><button class="btn dg" data-a="rej">Từ chối</button><button class="btn" data-a="ap">Duyệt phiếu</button></div>`);
+ if(o.t=='ap')return B('Xác nhận duyệt phiếu '+t.id,`<p>Hệ thống sẽ kiểm tra lại quyền, trạng thái phiếu, thời gian, sức chứa, tình trạng phòng, lịch bảo trì và lịch đã duyệt trước khi chấp nhận.</p><div class="acts"><button class="btn sec" data-a="rv" data-v="${t.id}">Quay lại</button><button class="btn" data-a="doap">Xác nhận duyệt</button></div>`);
+ if(o.t=='rej')return B('Từ chối phiếu '+t.id,`<div class="row" style="grid-template-columns:1fr"><label>Lý do từ chối *</label><div><textarea class="inp${o.err?' er':''}" data-f="ov.reason" aria-label="Lý do từ chối">${esc(o.reason)}</textarea>${o.err?`<div class="em" role="alert">⚠ ${o.err}</div>`:''}</div></div><div class="acts"><button class="btn sec" data-a="rv" data-v="${t.id}">Quay lại</button><button class="btn dg" data-a="dorej">Xác nhận từ chối</button></div>`)}
+function R(){const v={login:vLg,se:vSe,fm:vFm,mine:vMine,rv:vRv}[S.scr]();document.getElementById('app').innerHTML=v;const d=document.querySelector('.md');if(d)d.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();act(b.dataset.a,b.dataset.v);R()});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&f!='x'){const[o,k]=f.split('.');S[o][k]=e.target.value;if(f=='fm.p'){const c=e.target.parentNode.querySelector('.muted');if(c)c.textContent=`Tối đa 255 ký tự (${e.target.value.length}/255)`}}});
+document.addEventListener('change',e=>{if(e.target.dataset.r!==undefined)R()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&S.scr=='login'&&e.target.tagName=='INPUT'){act('login');R()}});
+addEventListener('hashchange',()=>{init(location.hash.slice(1));R()});
+init(location.hash.slice(1));R();
+</script></body></html>
